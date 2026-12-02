@@ -4,11 +4,11 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/My-new-stock-trucker/',
+  base: '/',
   plugins: [react(), tailwindcss()],
   server: {
     host: '0.0.0.0',
     port: 3000,
-    allowedHosts: 'all'
+    allowedHosts: true
   }
 })
