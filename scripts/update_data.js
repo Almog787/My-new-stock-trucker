@@ -257,11 +257,6 @@ async function fetchAndUpdatePrices() {
     const usdIlsRate = realUsdIlsRate + BROKER_SPREAD;
     const brokerRate = usdIlsRate; // Alias for clarity
     
-    // Save to meta.json for the React app to use
-    const dataDir = path.join(process.cwd(), 'public', 'data');
-    const metaPath = path.join(dataDir, 'meta.json');
-    fs.writeFileSync(metaPath, JSON.stringify({ usdIlsRate: brokerRate, lastUpdate: new Date().toISOString() }, null, 2));
-
     // Fetch quotes & historical dividend events for each ticker
     const quotes = await Promise.all(
       tickers.map(ticker => yahooFinance.quote(ticker).catch(err => {
@@ -269,6 +264,18 @@ async function fetchAndUpdatePrices() {
         return null;
       }))
     );
+
+    const previousCloses = {};
+    quotes.forEach(quote => {
+      if (quote && quote.symbol && quote.regularMarketPreviousClose) {
+        previousCloses[quote.symbol] = quote.regularMarketPreviousClose;
+      }
+    });
+
+    // Save to meta.json for the React app to use
+    const dataDir = path.join(process.cwd(), 'public', 'data');
+    const metaPath = path.join(dataDir, 'meta.json');
+    fs.writeFileSync(metaPath, JSON.stringify({ usdIlsRate: brokerRate, lastUpdate: new Date().toISOString(), previousCloses }, null, 2));
 
     const dividendEventsByTicker = {};
     const oneYearAgo = new Date();

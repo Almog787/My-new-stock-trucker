@@ -172,6 +172,7 @@ function App() {
   const [portfolio, setPortfolio] = useState<Portfolio | null>(null);
   const [history, setHistory] = useState<HistoryPoint[]>([]);
   const [usdToIls, setUsdToIls] = useState<number>(3.006);
+  const [previousCloses, setPreviousCloses] = useState<{ [ticker: string]: number }>({});
   const [loading, setLoading] = useState(true);
   
   // Controls
@@ -228,6 +229,9 @@ function App() {
           const metaData = await metaRes.json();
           if (metaData.usdIlsRate) {
             setUsdToIls(metaData.usdIlsRate);
+          }
+          if (metaData.previousCloses) {
+            setPreviousCloses(metaData.previousCloses);
           }
         }
 
@@ -377,7 +381,7 @@ function App() {
 
     Object.entries(portfolio).forEach(([ticker, data]) => {
       const currentPrice = latestPrices[ticker] || data.avg_price;
-      const prevPrice = previousPrices[ticker] || currentPrice;
+      const prevPrice = previousCloses[ticker] ?? previousPrices[ticker] ?? currentPrice;
       
       const valueUSD = data.amount * currentPrice;
       const prevValueUSD = data.amount * prevPrice;
@@ -1054,7 +1058,7 @@ function App() {
       },
       alphaVsBenchmark
     };
-  }, [portfolio, history, sortConfig, usdToIls, timeRange, monthlyPeriod, selectedMonthlyYear]);
+  }, [portfolio, history, sortConfig, usdToIls, previousCloses, dividendsData, timeRange, monthlyPeriod, selectedMonthlyYear]);
 
   // Filtered Holdings
   const filteredHoldings = useMemo(() => {
@@ -1082,18 +1086,18 @@ function App() {
     return sortConfig.direction === 'asc' ? <ArrowUp size={13} className="inline mr-1 text-indigo-500" /> : <ArrowDown size={13} className="inline mr-1 text-indigo-500" />;
   };
 
-  const formatMoney = (valUSD: number, valILS?: number) => {
+  const formatMoney = (valUSD: number, valILS?: number, ilsDecimals = 0) => {
     const ils = valILS ?? (valUSD * usdToIls);
     if (currencyMode === 'USD') {
       return `$${valUSD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
     if (currencyMode === 'ILS') {
-      return `₪${ils.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+      return `₪${ils.toLocaleString(undefined, { minimumFractionDigits: ilsDecimals, maximumFractionDigits: ilsDecimals })}`;
     }
     return (
       <div className="flex flex-col items-start" dir="ltr">
         <span className="font-semibold text-slate-900 dark:text-slate-100">${valUSD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-        <span className="text-xs text-slate-500 dark:text-slate-400">₪{ils.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</span>
+        <span className="text-xs text-slate-500 dark:text-slate-400">₪{ils.toLocaleString(undefined, { minimumFractionDigits: ilsDecimals, maximumFractionDigits: ilsDecimals })}</span>
       </div>
     );
   };
@@ -2481,7 +2485,7 @@ function App() {
                       {/* Weight % with mini progress bar */}
                       <td className="py-4 px-4">
                         <div className="space-y-1">
-                          <div className="font-bold text-slate-800 dark:text-slate-200" dir="ltr">{asset.weight.toFixed(1)}%</div>
+                          <div className="font-bold text-slate-800 dark:text-slate-200" dir="ltr">{asset.weight.toFixed(2)}%</div>
                           <div className="w-16 bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                             <div className="bg-indigo-500 h-full rounded-full" style={{ width: `${Math.min(100, asset.weight * 2.5)}%` }}></div>
                           </div>
@@ -2502,15 +2506,18 @@ function App() {
                       <td className="py-4 px-4">
                         <div className="space-y-0.5">
                           {formatMoney(asset.current_price, asset.current_price * usdToIls)}
-                          <div className={`text-[11px] font-semibold flex items-center gap-0.5 ${asset.dailyChangePct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`} dir="ltr">
-                            {asset.dailyChangePct >= 0 ? '+' : ''}{asset.dailyChangePct.toFixed(2)}% היום
+                          <div className={`text-[11px] font-semibold flex items-center gap-1 ${asset.dailyChangePct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`} dir="ltr">
+                            <span>{asset.dailyChangePct >= 0 ? '+' : ''}{asset.dailyChangePct.toFixed(2)}%</span>
+                            <span className="text-slate-400">|</span>
+                            <span>{asset.dailyPnLILS >= 0 ? '+' : '-'}₪{Math.abs(asset.dailyPnLILS).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span className="text-[10px] text-slate-400">היום</span>
                           </div>
                         </div>
                       </td>
 
                       {/* Market Value */}
                       <td className="py-4 px-4 font-bold">
-                        {formatMoney(asset.valueUSD, asset.valueILS)}
+                        {formatMoney(asset.valueUSD, asset.valueILS, 2)}
                       </td>
 
                       {/* Annual Dividend & Yield */}
@@ -2538,15 +2545,15 @@ function App() {
                           <div className={`font-bold ${isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                             {isPositive ? '+' : '-'}${Math.abs(displayPnLUSD).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             <span className="text-[11px] font-semibold text-slate-400 ml-1.5">
-                              ({isPositive ? '+' : '-'}₪{Math.abs(displayPnLILS).toLocaleString(undefined, { maximumFractionDigits: 0 })})
+                              ({isPositive ? '+' : '-'}₪{Math.abs(displayPnLILS).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })})
                             </span>
                           </div>
                           <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-2">
                             {isPositive ? (
                               <>
-                                <span>מס: -${asset.taxUSD.toFixed(1)}</span>
+                                <span>מס: -${asset.taxUSD.toFixed(2)}</span>
                                 <span>•</span>
-                                <span>ברוטו: +${asset.pnlUSD.toFixed(1)}</span>
+                                <span>ברוטו: +${asset.pnlUSD.toFixed(2)} (+₪{asset.pnlILS.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</span>
                               </>
                             ) : (
                               <span>הפסד ללא מס</span>
