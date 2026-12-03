@@ -1,27 +1,27 @@
 {
-  "lastUpdate": "2026-12-03T15:17:35.972Z",
-  "exchangeRate": 3.26313,
+  "lastUpdate": "2026-12-03T15:48:40.614Z",
+  "exchangeRate": 3.2654,
   "summary": {
     "totalReceivedGrossUSD": 920.4159999999998,
-    "totalReceivedGrossILS": 3003.437062079999,
+    "totalReceivedGrossILS": 3005.5264063999994,
     "totalReceivedTaxUSD": 230.10399999999996,
-    "totalReceivedTaxILS": 750.8592655199998,
+    "totalReceivedTaxILS": 751.3816015999998,
     "totalReceivedNetUSD": 690.3119999999999,
-    "totalReceivedNetILS": 2252.5777965599996,
+    "totalReceivedNetILS": 2254.1448047999997,
     "l12mReceivedGrossUSD": 311.248,
-    "l12mReceivedGrossILS": 1015.6426862399999,
+    "l12mReceivedGrossILS": 1016.3492192,
     "l12mReceivedTaxUSD": 77.812,
-    "l12mReceivedTaxILS": 253.91067155999997,
+    "l12mReceivedTaxILS": 254.0873048,
     "l12mReceivedNetUSD": 233.43599999999998,
-    "l12mReceivedNetILS": 761.7320146799999,
+    "l12mReceivedNetILS": 762.2619143999999,
     "ytdReceivedGrossUSD": 258.064,
-    "ytdReceivedGrossILS": 842.09638032,
+    "ytdReceivedGrossILS": 842.6821856000001,
     "ytdReceivedTaxUSD": 64.516,
-    "ytdReceivedTaxILS": 210.52409508,
+    "ytdReceivedTaxILS": 210.67054640000003,
     "ytdReceivedNetUSD": 193.548,
-    "ytdReceivedNetILS": 631.5722852399999,
-    "trailingPortfolioYieldPct": 0.5839744741944477,
-    "trailingPortfolioNetYieldPct": 0.4379808556458358,
+    "ytdReceivedNetILS": 632.0116392,
+    "trailingPortfolioYieldPct": 0.5831023879897113,
+    "trailingPortfolioNetYieldPct": 0.43732679099228344,
     "eventsCount": 73
   },
   "byTicker": {
@@ -30,13 +30,13 @@
       "shares": 48,
       "eventsCount": 10,
       "totalGrossUSD": 99.84,
-      "totalGrossILS": 325.7908992,
+      "totalGrossILS": 326.017536,
       "totalNetUSD": 74.88,
-      "totalNetILS": 244.34317439999998,
+      "totalNetILS": 244.513152,
       "l12mGrossUSD": 41.28,
-      "l12mGrossILS": 134.7020064,
+      "l12mGrossILS": 134.795712,
       "l12mNetUSD": 30.96,
-      "l12mNetILS": 101.0265048,
+      "l12mNetILS": 101.096784,
       "declaredRate": 0.88,
       "declaredYield": 0.3,
       "exDividendDate": null
@@ -46,13 +46,13 @@
       "shares": 4,
       "eventsCount": 16,
       "totalGrossUSD": 119.32800000000002,
-      "totalGrossILS": 389.38277664000003,
+      "totalGrossILS": 389.65365120000007,
       "totalNetUSD": 89.49600000000001,
-      "totalNetILS": 292.03708248000004,
+      "totalNetILS": 292.2402384,
       "l12mGrossUSD": 37.176,
-      "l12mGrossILS": 121.31012088,
+      "l12mGrossILS": 121.39451040000002,
       "l12mNetUSD": 27.882,
-      "l12mNetILS": 90.98259066,
+      "l12mNetILS": 91.0458828,
       "declaredRate": 9.31,
       "declaredYield": 0.71,
       "exDividendDate": null
@@ -62,13 +62,13 @@
       "shares": 2,
       "eventsCount": 16,
       "totalGrossUSD": 31.359999999999996,
-      "totalGrossILS": 102.33175679999998,
+      "totalGrossILS": 102.40294399999999,
       "totalNetUSD": 23.519999999999996,
-      "totalNetILS": 76.74881759999998,
+      "totalNetILS": 76.802208,
       "l12mGrossUSD": 8.32,
-      "l12mGrossILS": 27.1492416,
+      "l12mGrossILS": 27.168128000000003,
       "l12mNetUSD": 6.24,
-      "l12mNetILS": 20.3619312,
+      "l12mNetILS": 20.376096,
       "declaredRate": 4.28,
       "declaredYield": 2.62,
       "exDividendDate": null
@@ -78,13 +78,13 @@
       "shares": 60,
       "eventsCount": 16,
       "totalGrossUSD": 51,
-      "totalGrossILS": 166.41962999999998,
+      "totalGrossILS": 166.5354,
       "totalNetUSD": 38.25,
-      "totalNetILS": 124.81472249999999,
+      "totalNetILS": 124.90155,
       "l12mGrossUSD": 46.2,
-      "l12mGrossILS": 150.756606,
+      "l12mGrossILS": 150.86148,
       "l12mNetUSD": 34.650000000000006,
-      "l12mNetILS": 113.06745450000001,
+      "l12mNetILS": 113.14611000000002,
       "declaredRate": 1,
       "declaredYield": 0.66,
       "exDividendDate": null
@@ -110,14 +110,14 @@
       "shares": 24,
       "eventsCount": 15,
       "totalGrossUSD": 618.8879999999999,
-      "totalGrossILS": 2019.5119994399997,
+      "totalGrossILS": 2020.9168751999998,
       "totalNetUSD": 464.16599999999994,
-      "totalNetILS": 1514.6339995799997,
+      "totalNetILS": 1515.6876564,
       "l12mGrossUSD": 178.272,
-      "l12mGrossILS": 581.7247113599999,
+      "l12mGrossILS": 582.1293888,
       "l12mNetUSD": 133.704,
-      "l12mNetILS": 436.29353352,
-      "declaredRate": 7.428,
+      "l12mNetILS": 436.5970416,
+      "declaredRate": 5.437,
       "declaredYield": 1.07,
       "exDividendDate": null
     }
@@ -130,11 +130,11 @@
       "dividendPerShare": 0.25,
       "shares": 60,
       "grossUSD": 15,
-      "grossILS": 48.94695,
+      "grossILS": 48.981,
       "taxUSD": 3.75,
-      "taxILS": 12.2367375,
+      "taxILS": 12.24525,
       "netUSD": 11.25,
-      "netILS": 36.7102125
+      "netILS": 36.73575
     },
     {
       "id": "XOM-2026-11-16",
@@ -143,11 +143,11 @@
       "dividendPerShare": 1.07,
       "shares": 2,
       "grossUSD": 2.14,
-      "grossILS": 6.9830982,
+      "grossILS": 6.9879560000000005,
       "taxUSD": 0.535,
-      "taxILS": 1.74577455,
+      "taxILS": 1.7469890000000001,
       "netUSD": 1.605,
-      "netILS": 5.2373236499999996
+      "netILS": 5.240967
     },
     {
       "id": "ASML-2026-10-27",
@@ -156,11 +156,11 @@
       "dividendPerShare": 2.096,
       "shares": 4,
       "grossUSD": 8.384,
-      "grossILS": 27.35808192,
+      "grossILS": 27.3771136,
       "taxUSD": 2.096,
-      "taxILS": 6.83952048,
+      "taxILS": 6.8442784,
       "netUSD": 6.288,
-      "netILS": 20.51856144
+      "netILS": 20.5328352
     },
     {
       "id": "VOO-2026-09-28",
@@ -169,11 +169,11 @@
       "dividendPerShare": 1.823,
       "shares": 24,
       "grossUSD": 43.751999999999995,
-      "grossILS": 142.76846375999997,
+      "grossILS": 142.8677808,
       "taxUSD": 10.937999999999999,
-      "taxILS": 35.692115939999994,
+      "taxILS": 35.7169452,
       "netUSD": 32.81399999999999,
-      "netILS": 107.07634781999998
+      "netILS": 107.1508356
     },
     {
       "id": "NVDA-2026-09-10",
@@ -182,11 +182,11 @@
       "dividendPerShare": 0.25,
       "shares": 60,
       "grossUSD": 15,
-      "grossILS": 48.94695,
+      "grossILS": 48.981,
       "taxUSD": 3.75,
-      "taxILS": 12.2367375,
+      "taxILS": 12.24525,
       "netUSD": 11.25,
-      "netILS": 36.7102125
+      "netILS": 36.73575
     },
     {
       "id": "GOOGL-2026-09-04",
@@ -195,11 +195,11 @@
       "dividendPerShare": 0.22,
       "shares": 48,
       "grossUSD": 10.56,
-      "grossILS": 34.4586528,
+      "grossILS": 34.482624,
       "taxUSD": 2.64,
-      "taxILS": 8.6146632,
+      "taxILS": 8.620656,
       "netUSD": 7.92,
-      "netILS": 25.8439896
+      "netILS": 25.861968
     },
     {
       "id": "XOM-2026-08-17",
@@ -208,11 +208,11 @@
       "dividendPerShare": 1.03,
       "shares": 2,
       "grossUSD": 2.06,
-      "grossILS": 6.7220477999999995,
+      "grossILS": 6.726724,
       "taxUSD": 0.515,
-      "taxILS": 1.6805119499999999,
+      "taxILS": 1.681681,
       "netUSD": 1.545,
-      "netILS": 5.04153585
+      "netILS": 5.045043
     },
     {
       "id": "ASML-2026-07-28",
@@ -221,11 +221,11 @@
       "dividendPerShare": 2.138,
       "shares": 4,
       "grossUSD": 8.552,
-      "grossILS": 27.906287759999998,
+      "grossILS": 27.925700799999998,
       "taxUSD": 2.138,
-      "taxILS": 6.9765719399999995,
+      "taxILS": 6.981425199999999,
       "netUSD": 6.414,
-      "netILS": 20.92971582
+      "netILS": 20.944275599999997
     },
     {
       "id": "VOO-2026-06-26",
@@ -234,11 +234,11 @@
       "dividendPerShare": 1.962,
       "shares": 24,
       "grossUSD": 47.088,
-      "grossILS": 153.65426544,
+      "grossILS": 153.76115520000002,
       "taxUSD": 11.772,
-      "taxILS": 38.41356636,
+      "taxILS": 38.440288800000005,
       "netUSD": 35.316,
-      "netILS": 115.24069907999998
+      "netILS": 115.32086640000001
     },
     {
       "id": "GOOGL-2026-06-08",
@@ -247,11 +247,11 @@
       "dividendPerShare": 0.22,
       "shares": 48,
       "grossUSD": 10.56,
-      "grossILS": 34.4586528,
+      "grossILS": 34.482624,
       "taxUSD": 2.64,
-      "taxILS": 8.6146632,
+      "taxILS": 8.620656,
       "netUSD": 7.92,
-      "netILS": 25.8439896
+      "netILS": 25.861968
     },
     {
       "id": "NVDA-2026-06-04",
@@ -260,11 +260,11 @@
       "dividendPerShare": 0.25,
       "shares": 60,
       "grossUSD": 15,
-      "grossILS": 48.94695,
+      "grossILS": 48.981,
       "taxUSD": 3.75,
-      "taxILS": 12.2367375,
+      "taxILS": 12.24525,
       "netUSD": 11.25,
-      "netILS": 36.7102125
+      "netILS": 36.73575
     },
     {
       "id": "XOM-2026-05-15",
@@ -273,11 +273,11 @@
       "dividendPerShare": 1.03,
       "shares": 2,
       "grossUSD": 2.06,
-      "grossILS": 6.7220477999999995,
+      "grossILS": 6.726724,
       "taxUSD": 0.515,
-      "taxILS": 1.6805119499999999,
+      "taxILS": 1.681681,
       "netUSD": 1.545,
-      "netILS": 5.04153585
+      "netILS": 5.045043
     },
     {
       "id": "ASML-2026-04-27",
@@ -286,11 +286,11 @@
       "dividendPerShare": 3.177,
       "shares": 4,
       "grossUSD": 12.708,
-      "grossILS": 41.46785604,
+      "grossILS": 41.4967032,
       "taxUSD": 3.177,
-      "taxILS": 10.36696401,
+      "taxILS": 10.3741758,
       "netUSD": 9.531,
-      "netILS": 31.10089203
+      "netILS": 31.1225274
     },
     {
       "id": "VOO-2026-03-27",
@@ -299,11 +299,11 @@
       "dividendPerShare": 1.872,
       "shares": 24,
       "grossUSD": 44.928000000000004,
-      "grossILS": 146.60590464,
+      "grossILS": 146.7078912,
       "taxUSD": 11.232000000000001,
-      "taxILS": 36.65147616,
+      "taxILS": 36.6769728,
       "netUSD": 33.696000000000005,
-      "netILS": 109.95442848
+      "netILS": 110.0309184
     },
     {
       "id": "NVDA-2026-03-11",
@@ -312,11 +312,11 @@
       "dividendPerShare": 0.01,
       "shares": 60,
       "grossUSD": 0.6,
-      "grossILS": 1.9578779999999998,
+      "grossILS": 1.9592399999999999,
       "taxUSD": 0.15,
-      "taxILS": 0.48946949999999995,
+      "taxILS": 0.48980999999999997,
       "netUSD": 0.44999999999999996,
-      "netILS": 1.4684084999999998
+      "netILS": 1.46943
     },
     {
       "id": "GOOGL-2026-03-09",
@@ -325,11 +325,11 @@
       "dividendPerShare": 0.21,
       "shares": 48,
       "grossUSD": 10.08,
-      "grossILS": 32.8923504,
+      "grossILS": 32.915232,
       "taxUSD": 2.52,
-      "taxILS": 8.2230876,
+      "taxILS": 8.228808,
       "netUSD": 7.5600000000000005,
-      "netILS": 24.6692628
+      "netILS": 24.686424000000002
     },
     {
       "id": "XOM-2026-02-12",
@@ -338,11 +338,11 @@
       "dividendPerShare": 1.03,
       "shares": 2,
       "grossUSD": 2.06,
-      "grossILS": 6.7220477999999995,
+      "grossILS": 6.726724,
       "taxUSD": 0.515,
-      "taxILS": 1.6805119499999999,
+      "taxILS": 1.681681,
       "netUSD": 1.545,
-      "netILS": 5.04153585
+      "netILS": 5.045043
     },
     {
       "id": "ASML-2026-02-10",
@@ -351,11 +351,11 @@
       "dividendPerShare": 1.883,
       "shares": 4,
       "grossUSD": 7.532,
-      "grossILS": 24.57789516,
+      "grossILS": 24.5949928,
       "taxUSD": 1.883,
-      "taxILS": 6.14447379,
+      "taxILS": 6.1487482,
       "netUSD": 5.649,
-      "netILS": 18.43342137
+      "netILS": 18.4462446
     },
     {
       "id": "VOO-2025-12-22",
@@ -364,11 +364,11 @@
       "dividendPerShare": 1.771,
       "shares": 24,
       "grossUSD": 42.504,
-      "grossILS": 138.69607752,
+      "grossILS": 138.7925616,
       "taxUSD": 10.626,
-      "taxILS": 34.67401938,
+      "taxILS": 34.6981404,
       "netUSD": 31.878,
-      "netILS": 104.02205813999998
+      "netILS": 104.0944212
     },
     {
       "id": "GOOGL-2025-12-08",
@@ -377,11 +377,11 @@
       "dividendPerShare": 0.21,
       "shares": 48,
       "grossUSD": 10.08,
-      "grossILS": 32.8923504,
+      "grossILS": 32.915232,
       "taxUSD": 2.52,
-      "taxILS": 8.2230876,
+      "taxILS": 8.228808,
       "netUSD": 7.5600000000000005,
-      "netILS": 24.6692628
+      "netILS": 24.686424000000002
     },
     {
       "id": "NVDA-2025-12-04",
@@ -390,11 +390,11 @@
       "dividendPerShare": 0.01,
       "shares": 60,
       "grossUSD": 0.6,
-      "grossILS": 1.9578779999999998,
+      "grossILS": 1.9592399999999999,
       "taxUSD": 0.15,
-      "taxILS": 0.48946949999999995,
+      "taxILS": 0.48980999999999997,
       "netUSD": 0.44999999999999996,
-      "netILS": 1.4684084999999998
+      "netILS": 1.46943
     },
     {
       "id": "XOM-2025-11-14",
@@ -403,11 +403,11 @@
       "dividendPerShare": 1.03,
       "shares": 2,
       "grossUSD": 2.06,
-      "grossILS": 6.7220477999999995,
+      "grossILS": 6.726724,
       "taxUSD": 0.515,
-      "taxILS": 1.6805119499999999,
+      "taxILS": 1.681681,
       "netUSD": 1.545,
-      "netILS": 5.04153585
+      "netILS": 5.045043
     },
     {
       "id": "ASML-2025-10-29",
@@ -416,11 +416,11 @@
       "dividendPerShare": 1.864,
       "shares": 4,
       "grossUSD": 7.456,
-      "grossILS": 24.32989728,
+      "grossILS": 24.3468224,
       "taxUSD": 1.864,
-      "taxILS": 6.08247432,
+      "taxILS": 6.0867056,
       "netUSD": 5.5920000000000005,
-      "netILS": 18.24742296
+      "netILS": 18.2601168
     },
     {
       "id": "VOO-2025-09-29",
@@ -429,11 +429,11 @@
       "dividendPerShare": 1.74,
       "shares": 24,
       "grossUSD": 41.76,
-      "grossILS": 136.2683088,
+      "grossILS": 136.363104,
       "taxUSD": 10.44,
-      "taxILS": 34.0670772,
+      "taxILS": 34.090776,
       "netUSD": 31.32,
-      "netILS": 102.2012316
+      "netILS": 102.27232799999999
     },
     {
       "id": "NVDA-2025-09-11",
@@ -442,11 +442,11 @@
       "dividendPerShare": 0.01,
       "shares": 60,
       "grossUSD": 0.6,
-      "grossILS": 1.9578779999999998,
+      "grossILS": 1.9592399999999999,
       "taxUSD": 0.15,
-      "taxILS": 0.48946949999999995,
+      "taxILS": 0.48980999999999997,
       "netUSD": 0.44999999999999996,
-      "netILS": 1.4684084999999998
+      "netILS": 1.46943
     },
     {
       "id": "GOOGL-2025-09-08",
@@ -455,11 +455,11 @@
       "dividendPerShare": 0.21,
       "shares": 48,
       "grossUSD": 10.08,
-      "grossILS": 32.8923504,
+      "grossILS": 32.915232,
       "taxUSD": 2.52,
-      "taxILS": 8.2230876,
+      "taxILS": 8.228808,
       "netUSD": 7.5600000000000005,
-      "netILS": 24.6692628
+      "netILS": 24.686424000000002
     },
     {
       "id": "XOM-2025-08-15",
@@ -468,11 +468,11 @@
       "dividendPerShare": 0.99,
       "shares": 2,
       "grossUSD": 1.98,
-      "grossILS": 6.4609974,
+      "grossILS": 6.465492,
       "taxUSD": 0.495,
-      "taxILS": 1.61524935,
+      "taxILS": 1.616373,
       "netUSD": 1.4849999999999999,
-      "netILS": 4.84574805
+      "netILS": 4.849119
     },
     {
       "id": "ASML-2025-07-29",
@@ -481,11 +481,11 @@
       "dividendPerShare": 1.847,
       "shares": 4,
       "grossUSD": 7.388,
-      "grossILS": 24.10800444,
+      "grossILS": 24.124775200000002,
       "taxUSD": 1.847,
-      "taxILS": 6.02700111,
+      "taxILS": 6.0311938000000005,
       "netUSD": 5.541,
-      "netILS": 18.081003329999998
+      "netILS": 18.0935814
     },
     {
       "id": "VOO-2025-06-30",
@@ -494,11 +494,11 @@
       "dividendPerShare": 1.745,
       "shares": 24,
       "grossUSD": 41.88,
-      "grossILS": 136.6598844,
+      "grossILS": 136.754952,
       "taxUSD": 10.47,
-      "taxILS": 34.1649711,
+      "taxILS": 34.188738,
       "netUSD": 31.410000000000004,
-      "netILS": 102.49491330000001
+      "netILS": 102.566214
     },
     {
       "id": "NVDA-2025-06-11",
@@ -507,11 +507,11 @@
       "dividendPerShare": 0.01,
       "shares": 60,
       "grossUSD": 0.6,
-      "grossILS": 1.9578779999999998,
+      "grossILS": 1.9592399999999999,
       "taxUSD": 0.15,
-      "taxILS": 0.48946949999999995,
+      "taxILS": 0.48980999999999997,
       "netUSD": 0.44999999999999996,
-      "netILS": 1.4684084999999998
+      "netILS": 1.46943
     },
     {
       "id": "GOOGL-2025-06-09",
@@ -520,11 +520,11 @@
       "dividendPerShare": 0.21,
       "shares": 48,
       "grossUSD": 10.08,
-      "grossILS": 32.8923504,
+      "grossILS": 32.915232,
       "taxUSD": 2.52,
-      "taxILS": 8.2230876,
+      "taxILS": 8.228808,
       "netUSD": 7.5600000000000005,
-      "netILS": 24.6692628
+      "netILS": 24.686424000000002
     },
     {
       "id": "XOM-2025-05-15",
@@ -533,11 +533,11 @@
       "dividendPerShare": 0.99,
       "shares": 2,
       "grossUSD": 1.98,
-      "grossILS": 6.4609974,
+      "grossILS": 6.465492,
       "taxUSD": 0.495,
-      "taxILS": 1.61524935,
+      "taxILS": 1.616373,
       "netUSD": 1.4849999999999999,
-      "netILS": 4.84574805
+      "netILS": 4.849119
     },
     {
       "id": "ASML-2025-04-28",
@@ -546,11 +546,11 @@
       "dividendPerShare": 2.091,
       "shares": 4,
       "grossUSD": 8.364,
-      "grossILS": 27.292819320000003,
+      "grossILS": 27.311805600000003,
       "taxUSD": 2.091,
-      "taxILS": 6.823204830000001,
+      "taxILS": 6.827951400000001,
       "netUSD": 6.273000000000001,
-      "netILS": 20.46961449
+      "netILS": 20.483854200000003
     },
     {
       "id": "VOO-2025-03-27",
@@ -559,11 +559,11 @@
       "dividendPerShare": 1.812,
       "shares": 24,
       "grossUSD": 43.488,
-      "grossILS": 141.90699744,
+      "grossILS": 142.0057152,
       "taxUSD": 10.872,
-      "taxILS": 35.47674936,
+      "taxILS": 35.5014288,
       "netUSD": 32.616,
-      "netILS": 106.43024808
+      "netILS": 106.5042864
     },
     {
       "id": "NVDA-2025-03-12",
@@ -572,11 +572,11 @@
       "dividendPerShare": 0.01,
       "shares": 60,
       "grossUSD": 0.6,
-      "grossILS": 1.9578779999999998,
+      "grossILS": 1.9592399999999999,
       "taxUSD": 0.15,
-      "taxILS": 0.48946949999999995,
+      "taxILS": 0.48980999999999997,
       "netUSD": 0.44999999999999996,
-      "netILS": 1.4684084999999998
+      "netILS": 1.46943
     },
     {
       "id": "GOOGL-2025-03-10",
@@ -585,11 +585,11 @@
       "dividendPerShare": 0.2,
       "shares": 48,
       "grossUSD": 9.600000000000001,
-      "grossILS": 31.326048000000004,
+      "grossILS": 31.347840000000005,
       "taxUSD": 2.4000000000000004,
-      "taxILS": 7.831512000000001,
+      "taxILS": 7.836960000000001,
       "netUSD": 7.200000000000001,
-      "netILS": 23.494536000000004
+      "netILS": 23.510880000000004
     },
     {
       "id": "XOM-2025-02-12",
@@ -598,11 +598,11 @@
       "dividendPerShare": 0.99,
       "shares": 2,
       "grossUSD": 1.98,
-      "grossILS": 6.4609974,
+      "grossILS": 6.465492,
       "taxUSD": 0.495,
-      "taxILS": 1.61524935,
+      "taxILS": 1.616373,
       "netUSD": 1.4849999999999999,
-      "netILS": 4.84574805
+      "netILS": 4.849119
     },
     {
       "id": "ASML-2025-02-11",
@@ -611,11 +611,11 @@
       "dividendPerShare": 1.57,
       "shares": 4,
       "grossUSD": 6.28,
-      "grossILS": 20.4924564,
+      "grossILS": 20.506712,
       "taxUSD": 1.57,
-      "taxILS": 5.1231141,
+      "taxILS": 5.126678,
       "netUSD": 4.71,
-      "netILS": 15.3693423
+      "netILS": 15.380034
     },
     {
       "id": "VOO-2024-12-23",
@@ -624,11 +624,11 @@
       "dividendPerShare": 1.739,
       "shares": 24,
       "grossUSD": 41.736000000000004,
-      "grossILS": 136.18999368000001,
+      "grossILS": 136.28473440000002,
       "taxUSD": 10.434000000000001,
-      "taxILS": 34.047498420000004,
+      "taxILS": 34.071183600000005,
       "netUSD": 31.302000000000003,
-      "netILS": 102.14249526
+      "netILS": 102.21355080000001
     },
     {
       "id": "GOOGL-2024-12-09",
@@ -637,11 +637,11 @@
       "dividendPerShare": 0.2,
       "shares": 48,
       "grossUSD": 9.600000000000001,
-      "grossILS": 31.326048000000004,
+      "grossILS": 31.347840000000005,
       "taxUSD": 2.4000000000000004,
-      "taxILS": 7.831512000000001,
+      "taxILS": 7.836960000000001,
       "netUSD": 7.200000000000001,
-      "netILS": 23.494536000000004
+      "netILS": 23.510880000000004
     },
     {
       "id": "NVDA-2024-12-05",
@@ -650,11 +650,11 @@
       "dividendPerShare": 0.01,
       "shares": 60,
       "grossUSD": 0.6,
-      "grossILS": 1.9578779999999998,
+      "grossILS": 1.9592399999999999,
       "taxUSD": 0.15,
-      "taxILS": 0.48946949999999995,
+      "taxILS": 0.48980999999999997,
       "netUSD": 0.44999999999999996,
-      "netILS": 1.4684084999999998
+      "netILS": 1.46943
     },
     {
       "id": "XOM-2024-11-14",
@@ -663,11 +663,11 @@
       "dividendPerShare": 0.99,
       "shares": 2,
       "grossUSD": 1.98,
-      "grossILS": 6.4609974,
+      "grossILS": 6.465492,
       "taxUSD": 0.495,
-      "taxILS": 1.61524935,
+      "taxILS": 1.616373,
       "netUSD": 1.4849999999999999,
-      "netILS": 4.84574805
+      "netILS": 4.849119
     },
     {
       "id": "ASML-2024-10-29",
@@ -676,11 +676,11 @@
       "dividendPerShare": 1.641,
       "shares": 4,
       "grossUSD": 6.564,
-      "grossILS": 21.41918532,
+      "grossILS": 21.4340856,
       "taxUSD": 1.641,
-      "taxILS": 5.35479633,
+      "taxILS": 5.3585214,
       "netUSD": 4.923,
-      "netILS": 16.06438899
+      "netILS": 16.0755642
     },
     {
       "id": "VOO-2024-09-27",
@@ -689,11 +689,11 @@
       "dividendPerShare": 1.639,
       "shares": 24,
       "grossUSD": 39.336,
-      "grossILS": 128.35848167999998,
+      "grossILS": 128.4477744,
       "taxUSD": 9.834,
-      "taxILS": 32.089620419999996,
+      "taxILS": 32.1119436,
       "netUSD": 29.502,
-      "netILS": 96.26886126
+      "netILS": 96.3358308
     },
     {
       "id": "NVDA-2024-09-12",
@@ -702,11 +702,11 @@
       "dividendPerShare": 0.01,
       "shares": 60,
       "grossUSD": 0.6,
-      "grossILS": 1.9578779999999998,
+      "grossILS": 1.9592399999999999,
       "taxUSD": 0.15,
-      "taxILS": 0.48946949999999995,
+      "taxILS": 0.48980999999999997,
       "netUSD": 0.44999999999999996,
-      "netILS": 1.4684084999999998
+      "netILS": 1.46943
     },
     {
       "id": "GOOGL-2024-09-09",
@@ -715,11 +715,11 @@
       "dividendPerShare": 0.2,
       "shares": 48,
       "grossUSD": 9.600000000000001,
-      "grossILS": 31.326048000000004,
+      "grossILS": 31.347840000000005,
       "taxUSD": 2.4000000000000004,
-      "taxILS": 7.831512000000001,
+      "taxILS": 7.836960000000001,
       "netUSD": 7.200000000000001,
-      "netILS": 23.494536000000004
+      "netILS": 23.510880000000004
     },
     {
       "id": "XOM-2024-08-15",
@@ -728,11 +728,11 @@
       "dividendPerShare": 0.95,
       "shares": 2,
       "grossUSD": 1.9,
-      "grossILS": 6.199947,
+      "grossILS": 6.20426,
       "taxUSD": 0.475,
-      "taxILS": 1.54998675,
+      "taxILS": 1.551065,
       "netUSD": 1.4249999999999998,
-      "netILS": 4.6499602499999995
+      "netILS": 4.653195
     },
     {
       "id": "ASML-2024-07-29",
@@ -741,11 +741,11 @@
       "dividendPerShare": 1.643,
       "shares": 4,
       "grossUSD": 6.572,
-      "grossILS": 21.445290359999998,
+      "grossILS": 21.4602088,
       "taxUSD": 1.643,
-      "taxILS": 5.361322589999999,
+      "taxILS": 5.3650522,
       "netUSD": 4.929,
-      "netILS": 16.083967769999997
+      "netILS": 16.0951566
     },
     {
       "id": "VOO-2024-06-28",
@@ -754,11 +754,11 @@
       "dividendPerShare": 1.784,
       "shares": 24,
       "grossUSD": 42.816,
-      "grossILS": 139.71417408,
+      "grossILS": 139.81136640000003,
       "taxUSD": 10.704,
-      "taxILS": 34.92854352,
+      "taxILS": 34.952841600000006,
       "netUSD": 32.112,
-      "netILS": 104.78563055999999
+      "netILS": 104.85852480000003
     },
     {
       "id": "NVDA-2024-06-11",
@@ -767,11 +767,11 @@
       "dividendPerShare": 0.01,
       "shares": 60,
       "grossUSD": 0.6,
-      "grossILS": 1.9578779999999998,
+      "grossILS": 1.9592399999999999,
       "taxUSD": 0.15,
-      "taxILS": 0.48946949999999995,
+      "taxILS": 0.48980999999999997,
       "netUSD": 0.44999999999999996,
-      "netILS": 1.4684084999999998
+      "netILS": 1.46943
     },
     {
       "id": "GOOGL-2024-06-10",
@@ -780,11 +780,11 @@
       "dividendPerShare": 0.2,
       "shares": 48,
       "grossUSD": 9.600000000000001,
-      "grossILS": 31.326048000000004,
+      "grossILS": 31.347840000000005,
       "taxUSD": 2.4000000000000004,
-      "taxILS": 7.831512000000001,
+      "taxILS": 7.836960000000001,
       "netUSD": 7.200000000000001,
-      "netILS": 23.494536000000004
+      "netILS": 23.510880000000004
     },
     {
       "id": "XOM-2024-05-14",
@@ -793,11 +793,11 @@
       "dividendPerShare": 0.95,
       "shares": 2,
       "grossUSD": 1.9,
-      "grossILS": 6.199947,
+      "grossILS": 6.20426,
       "taxUSD": 0.475,
-      "taxILS": 1.54998675,
+      "taxILS": 1.551065,
       "netUSD": 1.4249999999999998,
-      "netILS": 4.6499602499999995
+      "netILS": 4.653195
     },
     {
       "id": "ASML-2024-04-26",
@@ -806,11 +806,11 @@
       "dividendPerShare": 1.873,
       "shares": 4,
       "grossUSD": 7.492,
-      "grossILS": 24.44736996,
+      "grossILS": 24.4643768,
       "taxUSD": 1.873,
-      "taxILS": 6.11184249,
+      "taxILS": 6.1160942,
       "netUSD": 5.619,
-      "netILS": 18.33552747
+      "netILS": 18.3482826
     },
     {
       "id": "VOO-2024-03-22",
@@ -819,11 +819,11 @@
       "dividendPerShare": 1.543,
       "shares": 24,
       "grossUSD": 37.032,
-      "grossILS": 120.84023015999999,
+      "grossILS": 120.92429279999999,
       "taxUSD": 9.258,
-      "taxILS": 30.210057539999998,
+      "taxILS": 30.231073199999997,
       "netUSD": 27.773999999999997,
-      "netILS": 90.63017262
+      "netILS": 90.69321959999999
     },
     {
       "id": "NVDA-2024-03-05",
@@ -832,11 +832,11 @@
       "dividendPerShare": 0.004,
       "shares": 60,
       "grossUSD": 0.24,
-      "grossILS": 0.7831511999999999,
+      "grossILS": 0.783696,
       "taxUSD": 0.06,
-      "taxILS": 0.19578779999999998,
+      "taxILS": 0.195924,
       "netUSD": 0.18,
-      "netILS": 0.5873634
+      "netILS": 0.587772
     },
     {
       "id": "XOM-2024-02-13",
@@ -845,11 +845,11 @@
       "dividendPerShare": 0.95,
       "shares": 2,
       "grossUSD": 1.9,
-      "grossILS": 6.199947,
+      "grossILS": 6.20426,
       "taxUSD": 0.475,
-      "taxILS": 1.54998675,
+      "taxILS": 1.551065,
       "netUSD": 1.4249999999999998,
-      "netILS": 4.6499602499999995
+      "netILS": 4.653195
     },
     {
       "id": "ASML-2024-02-05",
@@ -858,11 +858,11 @@
       "dividendPerShare": 1.556,
       "shares": 4,
       "grossUSD": 6.224,
-      "grossILS": 20.30972112,
+      "grossILS": 20.323849600000003,
       "taxUSD": 1.556,
-      "taxILS": 5.07743028,
+      "taxILS": 5.080962400000001,
       "netUSD": 4.668,
-      "netILS": 15.23229084
+      "netILS": 15.242887200000002
     },
     {
       "id": "VOO-2023-12-20",
@@ -871,11 +871,11 @@
       "dividendPerShare": 1.801,
       "shares": 24,
       "grossUSD": 43.224,
-      "grossILS": 141.04553112,
+      "grossILS": 141.1436496,
       "taxUSD": 10.806,
-      "taxILS": 35.26138278,
+      "taxILS": 35.2859124,
       "netUSD": 32.418,
-      "netILS": 105.78414834
+      "netILS": 105.8577372
     },
     {
       "id": "NVDA-2023-12-05",
@@ -884,11 +884,11 @@
       "dividendPerShare": 0.004,
       "shares": 60,
       "grossUSD": 0.24,
-      "grossILS": 0.7831511999999999,
+      "grossILS": 0.783696,
       "taxUSD": 0.06,
-      "taxILS": 0.19578779999999998,
+      "taxILS": 0.195924,
       "netUSD": 0.18,
-      "netILS": 0.5873634
+      "netILS": 0.587772
     },
     {
       "id": "XOM-2023-11-14",
@@ -897,11 +897,11 @@
       "dividendPerShare": 0.95,
       "shares": 2,
       "grossUSD": 1.9,
-      "grossILS": 6.199947,
+      "grossILS": 6.20426,
       "taxUSD": 0.475,
-      "taxILS": 1.54998675,
+      "taxILS": 1.551065,
       "netUSD": 1.4249999999999998,
-      "netILS": 4.6499602499999995
+      "netILS": 4.653195
     },
     {
       "id": "ASML-2023-11-01",
@@ -910,11 +910,11 @@
       "dividendPerShare": 1.53,
       "shares": 4,
       "grossUSD": 6.12,
-      "grossILS": 19.970355599999998,
+      "grossILS": 19.984248,
       "taxUSD": 1.53,
-      "taxILS": 4.992588899999999,
+      "taxILS": 4.996062,
       "netUSD": 4.59,
-      "netILS": 14.977766699999998
+      "netILS": 14.988186
     },
     {
       "id": "VOO-2023-09-28",
@@ -923,11 +923,11 @@
       "dividendPerShare": 1.493,
       "shares": 24,
       "grossUSD": 35.832,
-      "grossILS": 116.92447416,
+      "grossILS": 117.0058128,
       "taxUSD": 8.958,
-      "taxILS": 29.23111854,
+      "taxILS": 29.2514532,
       "netUSD": 26.874000000000002,
-      "netILS": 87.69335562
+      "netILS": 87.7543596
     },
     {
       "id": "NVDA-2023-09-06",
@@ -936,11 +936,11 @@
       "dividendPerShare": 0.004,
       "shares": 60,
       "grossUSD": 0.24,
-      "grossILS": 0.7831511999999999,
+      "grossILS": 0.783696,
       "taxUSD": 0.06,
-      "taxILS": 0.19578779999999998,
+      "taxILS": 0.195924,
       "netUSD": 0.18,
-      "netILS": 0.5873634
+      "netILS": 0.587772
     },
     {
       "id": "XOM-2023-08-15",
@@ -949,11 +949,11 @@
       "dividendPerShare": 0.91,
       "shares": 2,
       "grossUSD": 1.82,
-      "grossILS": 5.9388966,
+      "grossILS": 5.943028,
       "taxUSD": 0.455,
-      "taxILS": 1.48472415,
+      "taxILS": 1.485757,
       "netUSD": 1.365,
-      "netILS": 4.45417245
+      "netILS": 4.457271
     },
     {
       "id": "ASML-2023-08-01",
@@ -962,11 +962,11 @@
       "dividendPerShare": 1.593,
       "shares": 4,
       "grossUSD": 6.372,
-      "grossILS": 20.79266436,
+      "grossILS": 20.8071288,
       "taxUSD": 1.593,
-      "taxILS": 5.19816609,
+      "taxILS": 5.2017822,
       "netUSD": 4.779,
-      "netILS": 15.594498269999999
+      "netILS": 15.6053466
     },
     {
       "id": "VOO-2023-06-29",
@@ -975,11 +975,11 @@
       "dividendPerShare": 1.576,
       "shares": 24,
       "grossUSD": 37.824,
-      "grossILS": 123.42462911999999,
+      "grossILS": 123.5104896,
       "taxUSD": 9.456,
-      "taxILS": 30.856157279999998,
+      "taxILS": 30.8776224,
       "netUSD": 28.368,
-      "netILS": 92.56847184
+      "netILS": 92.63286719999999
     },
     {
       "id": "NVDA-2023-06-07",
@@ -988,11 +988,11 @@
       "dividendPerShare": 0.004,
       "shares": 60,
       "grossUSD": 0.24,
-      "grossILS": 0.7831511999999999,
+      "grossILS": 0.783696,
       "taxUSD": 0.06,
-      "taxILS": 0.19578779999999998,
+      "taxILS": 0.195924,
       "netUSD": 0.18,
-      "netILS": 0.5873634
+      "netILS": 0.587772
     },
     {
       "id": "XOM-2023-05-15",
@@ -1001,11 +1001,11 @@
       "dividendPerShare": 0.91,
       "shares": 2,
       "grossUSD": 1.82,
-      "grossILS": 5.9388966,
+      "grossILS": 5.943028,
       "taxUSD": 0.455,
-      "taxILS": 1.48472415,
+      "taxILS": 1.485757,
       "netUSD": 1.365,
-      "netILS": 4.45417245
+      "netILS": 4.457271
     },
     {
       "id": "ASML-2023-05-01",
@@ -1014,11 +1014,11 @@
       "dividendPerShare": 1.858,
       "shares": 4,
       "grossUSD": 7.432,
-      "grossILS": 24.25158216,
+      "grossILS": 24.268452800000002,
       "taxUSD": 1.858,
-      "taxILS": 6.06289554,
+      "taxILS": 6.0671132000000005,
       "netUSD": 5.574,
-      "netILS": 18.188686620000002
+      "netILS": 18.2013396
     },
     {
       "id": "VOO-2023-03-24",
@@ -1027,11 +1027,11 @@
       "dividendPerShare": 1.487,
       "shares": 24,
       "grossUSD": 35.688,
-      "grossILS": 116.45458344000001,
+      "grossILS": 116.53559520000002,
       "taxUSD": 8.922,
-      "taxILS": 29.113645860000002,
+      "taxILS": 29.133898800000004,
       "netUSD": 26.766000000000002,
-      "netILS": 87.34093758
+      "netILS": 87.40169640000002
     },
     {
       "id": "NVDA-2023-03-07",
@@ -1040,11 +1040,11 @@
       "dividendPerShare": 0.004,
       "shares": 60,
       "grossUSD": 0.24,
-      "grossILS": 0.7831511999999999,
+      "grossILS": 0.783696,
       "taxUSD": 0.06,
-      "taxILS": 0.19578779999999998,
+      "taxILS": 0.195924,
       "netUSD": 0.18,
-      "netILS": 0.5873634
+      "netILS": 0.587772
     },
     {
       "id": "XOM-2023-02-13",
@@ -1053,11 +1053,11 @@
       "dividendPerShare": 0.91,
       "shares": 2,
       "grossUSD": 1.82,
-      "grossILS": 5.9388966,
+      "grossILS": 5.943028,
       "taxUSD": 0.455,
-      "taxILS": 1.48472415,
+      "taxILS": 1.485757,
       "netUSD": 1.365,
-      "netILS": 4.45417245
+      "netILS": 4.457271
     },
     {
       "id": "ASML-2023-02-06",
@@ -1066,11 +1066,11 @@
       "dividendPerShare": 1.472,
       "shares": 4,
       "grossUSD": 5.888,
-      "grossILS": 19.21330944,
+      "grossILS": 19.2266752,
       "taxUSD": 1.472,
-      "taxILS": 4.80332736,
+      "taxILS": 4.8066688,
       "netUSD": 4.416,
-      "netILS": 14.409982079999999
+      "netILS": 14.420006399999998
     }
   ]
 }
