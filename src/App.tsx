@@ -43,8 +43,15 @@ import {
   HandCoins,
   History,
   X,
-  CheckCircle2
+  CheckCircle2,
+  Shield,
+  TrendingDown,
+  Gauge,
+  Cpu
 } from 'lucide-react';
+import { IndicatorsSync } from '@ixjb94/indicators';
+import { computeQuantAnalytics, DailyQuantPoint } from './utils/quantAnalytics';
+import { TradingViewChart } from './components/TradingViewChart';
 
 interface PortfolioItem {
   amount: number;
@@ -164,7 +171,7 @@ const ASSET_META: { [ticker: string]: { name: string; sector: string; type: 'Sto
 
 type SortKey = 'name' | 'amount' | 'avg_price' | 'current_price' | 'valueUSD' | 'pnlUSD' | 'pnlNetUSD' | 'taxUSD' | 'returnPct' | 'returnNetPct' | 'weight' | 'dividendYield' | 'annualDividendUSD';
 type TimeRange = '7D' | '30D' | '90D' | 'ALL';
-type ChartType = 'performance' | 'benchmark' | 'pnlContribution' | 'costVsValue' | 'monthly';
+type ChartType = 'performance' | 'benchmark' | 'pnlContribution' | 'costVsValue' | 'monthly' | 'technical';
 type MonthlyPeriod = 'YTD' | 'YEAR' | 'L12M' | 'ALL';
 type TaxMode = 'NET' | 'GROSS' | 'BOTH';
 
@@ -177,6 +184,8 @@ function App() {
   
   // Controls
   const [activeChart, setActiveChart] = useState<ChartType>('performance');
+  const [tvTicker, setTvTicker] = useState<string>('PORTFOLIO');
+  const [tvResolution, setTvResolution] = useState<'DAILY' | '5M'>('DAILY');
   const [timeRange, setTimeRange] = useState<TimeRange>('ALL');
   const [currencyMode, setCurrencyMode] = useState<'USD' | 'ILS' | 'DUAL'>('DUAL');
   const [taxMode, setTaxMode] = useState<TaxMode>('BOTH'); // Default to BOTH (משולב) as requested
@@ -351,7 +360,9 @@ function App() {
         topPerformer: null,
         worstPerformer: null,
         concentrationMetric: { topAsset: '', topWeight: 0, hhi: 0, riskLevel: 'מאוזן' as const },
-        alphaVsBenchmark: 0
+        alphaVsBenchmark: 0,
+        fullUnfilteredDailyHistory: [] as any[],
+        quantAnalytics: computeQuantAnalytics([], [], 0, 0, usdToIls)
       };
     }
 
@@ -492,7 +503,7 @@ function App() {
 
     // Daily Grouping of Full History
     const dailyMap = new Map();
-    const allMonthEndMap = new Map<string, { totalUSD: number; prices: { [t: string]: number } }>();
+    const allMonthEndMap = new Map<string, { totalUSD: number; prices: { [t: string]: number }; rate: number }>();
 
     history.forEach(point => {
       const d = new Date(point.timestamp);
@@ -511,6 +522,9 @@ function App() {
         assetValues[ticker] = val;
         assetPricesAtPoint[ticker] = price;
       });
+      if (point.prices['SPY']) {
+        assetPricesAtPoint['SPY'] = point.prices['SPY'];
+      }
 
       const historicalRate = point.exchangeRate || usdToIls;
       const vooPrice = point.prices['VOO'] || 527.38;
@@ -525,10 +539,11 @@ function App() {
         returnPct: costTotalUSD > 0 ? ((pointTotal - costTotalUSD) / costTotalUSD) * 100 : 0,
         vooPrice,
         rate: historicalRate,
+        prices: assetPricesAtPoint,
         ...assetValues
       });
 
-      allMonthEndMap.set(monthKey, { totalUSD: pointTotal, prices: assetPricesAtPoint });
+      allMonthEndMap.set(monthKey, { totalUSD: pointTotal, prices: assetPricesAtPoint, rate: historicalRate });
     });
 
     const fullUnfilteredDailyHistory = Array.from(dailyMap.values());
@@ -600,7 +615,7 @@ function App() {
 
     const monthlyArray = Array.from(monthlyMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
     const monthlyPnLData: any[] = [];
-    let prevMonthTotal = costTotalUSD;
+    let prevMonthTotal = fullUnfilteredDailyHistory[0]?.totalUSD || costTotalUSD;
 
     monthlyArray.forEach(([monthKey, point]) => {
       const pnlUSD = point.totalUSD - prevMonthTotal;
@@ -840,10 +855,11 @@ function App() {
         ? latestPrices
         : (monthSnap?.prices ?? prevMonthPrices);
 
+      const monthRate = isCurrent ? usdToIls : (monthSnap?.rate ?? usdToIls);
       const monthGainUSD = endValUSD - prevMonthValUSD;
-      const monthGainILS = monthGainUSD * usdToIls;
+      const monthGainILS = monthGainUSD * monthRate;
       const monthTaxUSD = calcNoOffsetTaxUSD(prevMonthPrices, endPrices);
-      const monthTaxILS = monthTaxUSD * usdToIls;
+      const monthTaxILS = monthTaxUSD * monthRate;
       const monthNetGainUSD = monthGainUSD - monthTaxUSD;
       const monthNetGainILS = monthGainILS - monthTaxILS;
 
@@ -1056,9 +1072,70 @@ function App() {
         hhi: Math.round(hhiSum),
         riskLevel
       },
-      alphaVsBenchmark
+      alphaVsBenchmark,
+      fullUnfilteredDailyHistory,
+      quantAnalytics: computeQuantAnalytics(
+        Object.keys(portfolio),
+        fullUnfilteredDailyHistory as DailyQuantPoint[],
+        currentTotalUSD,
+        costTotalUSD,
+        usdToIls
+      )
     };
   }, [portfolio, history, sortConfig, usdToIls, previousCloses, dividendsData, timeRange, monthlyPeriod, selectedMonthlyYear]);
+
+  // TradingView Chart Series (Daily with SMA 20/50 or 5-minute Intraday)
+  const tradingViewData = useMemo(() => {
+    if (!portfolio || history.length === 0) {
+      return { main: [], sma20: [], sma50: [] };
+    }
+    const useIls = currencyMode === 'ILS';
+    const buildValueAtPoint = (prices: { [t: string]: number }, rate: number) => {
+      let valUSD = 0;
+      if (tvTicker === 'PORTFOLIO') {
+        Object.entries(portfolio).forEach(([t, d]) => {
+          valUSD += (prices[t] || d.avg_price) * d.amount;
+        });
+      } else {
+        valUSD = prices[tvTicker] || portfolio[tvTicker]?.avg_price || 0;
+      }
+      return useIls ? valUSD * rate : valUSD;
+    };
+
+    if (tvResolution === '5M') {
+      const latestMs = Date.parse(history[history.length - 1].timestamp);
+      const cutoffMs = latestMs - 14 * 24 * 60 * 60 * 1000;
+      const intraday = history
+        .filter(pt => Date.parse(pt.timestamp) >= cutoffMs)
+        .map(pt => ({
+          time: Math.floor(Date.parse(pt.timestamp) / 1000),
+          value: buildValueAtPoint(pt.prices, pt.exchangeRate || usdToIls)
+        }));
+      return { main: intraday, sma20: [], sma50: [] };
+    }
+
+    const daily = analytics.fullUnfilteredDailyHistory;
+    const main = daily.map((d: any) => ({
+      time: Math.floor(Date.parse(d.rawDate) / 1000),
+      value: buildValueAtPoint(d.prices || {}, d.rate || usdToIls)
+    }));
+
+    const values = main.map(m => m.value);
+    const ta = new IndicatorsSync();
+    const sma20Vals = values.length >= 20 ? ta.sma(values, 20) : [];
+    const sma50Vals = values.length >= 50 ? ta.sma(values, 50) : [];
+
+    const sma20 = sma20Vals.map((v, idx) => ({
+      time: main[idx + 19].time,
+      value: v
+    }));
+    const sma50 = sma50Vals.map((v, idx) => ({
+      time: main[idx + 49].time,
+      value: v
+    }));
+
+    return { main, sma20, sma50 };
+  }, [portfolio, history, analytics.fullUnfilteredDailyHistory, tvTicker, tvResolution, currencyMode, usdToIls]);
 
   // Filtered Holdings
   const filteredHoldings = useMemo(() => {
@@ -1707,6 +1784,18 @@ function App() {
                 <Percent size={15} />
                 <span>רווח חודשי (Monthly P&L)</span>
               </button>
+
+              <button
+                onClick={() => setActiveChart('technical')}
+                className={`flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-lg transition-all ${
+                  activeChart === 'technical'
+                    ? 'bg-white dark:bg-indigo-600 text-indigo-600 dark:text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Gauge size={15} />
+                <span>TradingView טכני ו־5m</span>
+              </button>
             </div>
 
             {/* Timeframe Controls (for historical charts) */}
@@ -1728,9 +1817,73 @@ function App() {
               </div>
             )}
 
+            {/* Controls for TradingView Technical / Intraday 5m Chart */}
+            {activeChart === 'technical' && (
+              <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+                <select
+                  value={tvTicker}
+                  onChange={(e) => setTvTicker(e.target.value)}
+                  className="px-3 py-1.5 text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="PORTFOLIO">כל התיק (Portfolio)</option>
+                  {portfolio && Object.keys(portfolio).map(t => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+                <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700/60">
+                  <button
+                    type="button"
+                    onClick={() => setTvResolution('DAILY')}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${
+                      tvResolution === 'DAILY'
+                        ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm font-bold'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    יומי + SMA 20/50
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTvResolution('5M')}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${
+                      tvResolution === '5M'
+                        ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm font-bold'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    תוך-יומי (5m · 14 יום)
+                  </button>
+                </div>
+              </div>
+            )}
+
           </div>
 
           {/* Chart Display Area */}
+          {activeChart === 'technical' ? (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span>
+                  גרף TradingView Lightweight Charts · {tvResolution === '5M' ? `רזולוציית 5 דקות (${tradingViewData.main.length.toLocaleString()} נקודות)` : `רזולוציה יומית (${tradingViewData.main.length} ימי מסחר)`}
+                </span>
+                {tvResolution === 'DAILY' && (
+                  <div className="flex items-center gap-3">
+                    <span className="flex items-center gap-1"><span className="w-2.5 h-0.5 bg-indigo-600 inline-block"></span> מחיר/שווי</span>
+                    <span className="flex items-center gap-1"><span className="w-2.5 h-0.5 bg-emerald-500 inline-block"></span> SMA 20</span>
+                    <span className="flex items-center gap-1"><span className="w-2.5 h-0.5 bg-amber-500 inline-block"></span> SMA 50</span>
+                  </div>
+                )}
+              </div>
+              <TradingViewChart
+                data={tradingViewData.main}
+                sma20Data={tradingViewData.sma20}
+                sma50Data={tradingViewData.sma50}
+                darkMode={darkMode}
+                currencyPrefix={currencyMode === 'ILS' ? '₪' : '$'}
+                showTime={tvResolution === '5M'}
+              />
+            </div>
+          ) : (
           <div className="h-[420px] w-full" style={{ touchAction: 'pan-y' }}>
             <ResponsiveContainer width="100%" height="100%">
               
@@ -1976,6 +2129,7 @@ function App() {
 
             </ResponsiveContainer>
           </div>
+          )}
 
         </section>
 
@@ -2362,6 +2516,255 @@ function App() {
             </div>
           </div>
 
+          {/* Card 3: Concentration, Beta & FX Attribution (Filling 3rd grid column) */}
+          <div className="bg-white dark:bg-[#111827] p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-5">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <Shield size={18} className="text-indigo-500" />
+                  <h3 className="font-bold text-slate-900 dark:text-white">ריכוזיות והשפעת מט״ח (FX)</h3>
+                </div>
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/50">
+                  {analytics.concentrationMetric.riskLevel}
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">מדד ריכוזיות HHI, רגישות לשוק (Beta) ופירוק השפעת שער הדולר</p>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between">
+                <span className="text-slate-600 dark:text-slate-400">אחזקה מובילה / מדד HHI:</span>
+                <span className="font-bold text-slate-900 dark:text-white" dir="ltr">
+                  {analytics.concentrationMetric.topAsset} ({analytics.concentrationMetric.topWeight.toFixed(1)}%) · HHI {analytics.concentrationMetric.hhi}
+                </span>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between">
+                <span className="text-slate-600 dark:text-slate-400">רגישות למדד S&P 500 (Beta):</span>
+                <span className="font-bold text-indigo-600 dark:text-indigo-400" dir="ltr">
+                  β = {analytics.quantAnalytics.riskMetrics.betaVsBenchmark.toFixed(2)}
+                </span>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">פירוק תשואה שקלית (FX Attribution):</span>
+                  <span className="text-[11px] text-slate-400" dir="ltr">
+                    ₪{analytics.quantAnalytics.fxAttribution.startRate.toFixed(2)} → ₪{analytics.quantAnalytics.fxAttribution.endRate.toFixed(2)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500">תרומת ביצועי המניות ($):</span>
+                  <span className={`font-bold ${analytics.quantAnalytics.fxAttribution.stockEffectILS >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`} dir="ltr">
+                    {analytics.quantAnalytics.fxAttribution.stockEffectILS >= 0 ? '+' : '-'}₪{Math.abs(Math.round(analytics.quantAnalytics.fxAttribution.stockEffectILS)).toLocaleString()}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500">השפעת שער דולר/שקל ({analytics.quantAnalytics.fxAttribution.fxChangePct >= 0 ? '+' : ''}{analytics.quantAnalytics.fxAttribution.fxChangePct.toFixed(1)}%):</span>
+                  <span className={`font-bold ${analytics.quantAnalytics.fxAttribution.fxEffectILS >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`} dir="ltr">
+                    {analytics.quantAnalytics.fxAttribution.fxEffectILS >= 0 ? '+' : '-'}₪{Math.abs(Math.round(analytics.quantAnalytics.fxAttribution.fxEffectILS)).toLocaleString()}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
+              חישוב מבוסס על {analytics.quantAnalytics.riskMetrics.tradingDaysCount} ימי מסחר והיסטוריית שערי מט״ח.
+            </div>
+          </div>
+
+        </section>
+
+        {/* ======================================================== */}
+        {/* 4B. QUANTITATIVE RISK, TECHNICAL INDICATORS & CORRELATION */}
+        {/* ======================================================== */}
+        <section className="bg-white dark:bg-[#111827] rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-7">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-200 dark:border-indigo-800/50">
+                <Cpu size={22} />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                  אנליזה כמותית, מדדי סיכון וסורק טכני (Quant Lab)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  חישובים סטטיסטיים על בסיס {analytics.quantAnalytics.riskMetrics.tradingDaysCount} ימי מסחר: יחסי Sharpe/Sortino, VaR, קורלציות, אינדיקטורים טכניים וטווח הסתברותי ל־30 יום
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 6 Quant Risk KPI Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Sharpe Ratio (שנתי)</div>
+              <div className={`text-xl font-bold mt-1 ${analytics.quantAnalytics.riskMetrics.sharpeRatio >= 1 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}`} dir="ltr">
+                {analytics.quantAnalytics.riskMetrics.sharpeRatio.toFixed(2)}
+              </div>
+              <div className="text-[10px] text-slate-400 mt-1">תשואה עודפת ליחידת סיכון</div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Sortino Ratio</div>
+              <div className={`text-xl font-bold mt-1 ${analytics.quantAnalytics.riskMetrics.sortinoRatio >= 1 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}`} dir="ltr">
+                {analytics.quantAnalytics.riskMetrics.sortinoRatio.toFixed(2)}
+              </div>
+              <div className="text-[10px] text-slate-400 mt-1">תשואה מול תנודתיות שלילית</div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                <TrendingDown size={13} className="text-rose-500" />
+                <span>Max Drawdown</span>
+              </div>
+              <div className="text-xl font-bold mt-1 text-rose-600 dark:text-rose-400" dir="ltr">
+                {analytics.quantAnalytics.riskMetrics.maxDrawdownPct.toFixed(2)}%
+              </div>
+              <div className="text-[10px] text-slate-400 mt-1" dir="ltr">
+                מהשיא כעת: {analytics.quantAnalytics.riskMetrics.currentDrawdownPct.toFixed(2)}%
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">תנודתיות שנתית</div>
+              <div className="text-xl font-bold mt-1 text-amber-600 dark:text-amber-400" dir="ltr">
+                {analytics.quantAnalytics.riskMetrics.annualVolatilityPct.toFixed(1)}%
+              </div>
+              <div className="text-[10px] text-slate-400 mt-1" dir="ltr">
+                ימי עלייה: {analytics.quantAnalytics.riskMetrics.winDaysPct.toFixed(0)}%
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">VaR יומי (95%)</div>
+              <div className="text-xl font-bold mt-1 text-rose-600 dark:text-rose-400" dir="ltr">
+                -${Math.round(analytics.quantAnalytics.riskMetrics.var95DailyUSD).toLocaleString()}
+              </div>
+              <div className="text-[10px] text-slate-400 mt-1" dir="ltr">
+                ({analytics.quantAnalytics.riskMetrics.var95DailyPct.toFixed(2)}% ליום)
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50">
+              <div className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">טווח סטטיסטי ל־30 יום</div>
+              <div className="text-lg font-bold mt-1 text-indigo-700 dark:text-indigo-300" dir="ltr">
+                ${Math.round(analytics.quantAnalytics.portfolioProjection30d.p50USD).toLocaleString()}
+              </div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1" dir="ltr">
+                P10–P90: ${Math.round(analytics.quantAnalytics.portfolioProjection30d.p10USD / 1000)}k–${Math.round(analytics.quantAnalytics.portfolioProjection30d.p90USD / 1000)}k
+              </div>
+            </div>
+          </div>
+
+          {/* Technical Scanner + Correlation Matrix Grid */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            {/* Technical & Anomaly Table */}
+            <div className="xl:col-span-7 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">סורק טכני, אנומליות (Z-Score) וטווח ל־30 יום</h3>
+                <span className="text-[11px] text-slate-500">RSI 14 · SMA 20/50 · MACD · Bollinger</span>
+              </div>
+              <table className="w-full text-start text-xs border-collapse">
+                <thead>
+                  <tr className="text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/30">
+                    <th className="py-2.5 px-3 text-start">מניה</th>
+                    <th className="py-2.5 px-3 text-start">RSI 14</th>
+                    <th className="py-2.5 px-3 text-start">סטטוס מגמה</th>
+                    <th className="py-2.5 px-3 text-start">Bollinger %</th>
+                    <th className="py-2.5 px-3 text-start">Z-Score</th>
+                    <th className="py-2.5 px-3 text-end">טווח 30 יום (P10–P90)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
+                  {analytics.quantAnalytics.technicalByTicker.map((item) => (
+                    <tr key={item.ticker} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                      <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">{item.ticker}</td>
+                      <td className="py-2.5 px-3 font-semibold" dir="ltr">
+                        <span className={
+                          item.rsi14 !== null && item.rsi14 >= 70
+                            ? 'text-rose-600 dark:text-rose-400'
+                            : item.rsi14 !== null && item.rsi14 <= 30
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : 'text-slate-700 dark:text-slate-300'
+                        }>
+                          {item.rsi14 !== null ? item.rsi14.toFixed(1) : '–'}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                          item.signal === 'מגמה שורית' || item.signal === 'מכירת יתר'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                            : item.signal === 'מגמה דובית' || item.signal === 'קניית יתר'
+                            ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        }`}>
+                          {item.signal}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300" dir="ltr">
+                        {item.bbPositionPct !== null ? `${item.bbPositionPct.toFixed(0)}%` : '–'}
+                      </td>
+                      <td className="py-2.5 px-3 font-semibold" dir="ltr">
+                        <span className={item.isAnomaly ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-600 dark:text-slate-400'}>
+                          {item.zScore20 !== null ? `${item.zScore20 >= 0 ? '+' : ''}${item.zScore20.toFixed(2)}σ` : '–'}
+                          {item.isAnomaly ? ' ⚠️' : ''}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3 text-end font-medium text-slate-700 dark:text-slate-300" dir="ltr">
+                        ${item.proj30dP10.toFixed(0)} – ${item.proj30dP90.toFixed(0)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* 6x6 Correlation Matrix Heatmap */}
+            <div className="xl:col-span-5 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">מטריצת קורלציה (מתאם תשואות יומי)</h3>
+                <span className="text-[11px] text-slate-500">-1 עד +1</span>
+              </div>
+              <table className="w-full text-center text-[11px] border-collapse" dir="ltr">
+                <thead>
+                  <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/30">
+                    <th className="py-2 px-2 text-start font-bold text-slate-500"></th>
+                    {analytics.quantAnalytics.correlationMatrix.tickers.map(t => (
+                      <th key={t} className="py-2 px-1.5 font-bold text-slate-700 dark:text-slate-300">{t}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                  {analytics.quantAnalytics.correlationMatrix.tickers.map(rowTicker => (
+                    <tr key={rowTicker}>
+                      <td className="py-2 px-2 text-start font-bold text-slate-700 dark:text-slate-300 bg-slate-50/40 dark:bg-slate-900/30">
+                        {rowTicker}
+                      </td>
+                      {analytics.quantAnalytics.correlationMatrix.tickers.map(colTicker => {
+                        const val = analytics.quantAnalytics.correlationMatrix.matrix[rowTicker]?.[colTicker] ?? 0;
+                        const isSelf = rowTicker === colTicker;
+                        const cellBg = isSelf
+                          ? 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200 font-bold'
+                          : val >= 0.65
+                          ? 'bg-rose-100/80 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 font-semibold'
+                          : val >= 0.35
+                          ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200'
+                          : val <= 0.15
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200'
+                          : 'text-slate-600 dark:text-slate-300';
+                        return (
+                          <td key={colTicker} className={`py-2 px-1.5 ${cellBg}`}>
+                            {val.toFixed(2)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
         {/* ======================================================== */}

@@ -2,10 +2,10 @@ name: Update Stock Data & Deploy
 
 on:
   schedule:
-    # Runs every 30 minutes (:05 and :35) across potential US trading UTC hours (13:00-21:59 UTC) Mon-Fri.
-    # Covers both EDT (UTC-4: 13:30-20:00 UTC) and EST (UTC-5: 14:30-21:00 UTC), plus post-close buffer.
-    # Uses off-peak minutes (:05, :35) to avoid GitHub Actions :00/:30 queue congestion.
-    - cron: '5,35 13-21 * * 1-5'
+    # Runs every 30 minutes (:12 and :42) across all US trading UTC hours (13:00-22:59 UTC) Mon-Fri.
+    # Covers both EDT (UTC-4: 13:30-20:00 ET) and EST (UTC-5: 14:30-21:00 ET) plus post-close cron delay buffer.
+    # Uses off-peak minutes (:12, :42) to avoid GitHub Actions :00/:30 queue congestion.
+    - cron: '12,42 13-22 * * 1-5'
 
   workflow_dispatch:
 
@@ -14,18 +14,17 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
 jobs:
   update-and-build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: "update-stock-data"
+      cancel-in-progress: false
     outputs:
       should_deploy: ${{ steps.market_window.outputs.is_open == 'true' && (steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') }}
     steps:
-      - name: Check US trading hours (09:30-16:45 ET)
+      - name: Check US trading hours (09:30-17:00 ET)
         id: market_window
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
@@ -43,13 +42,13 @@ jobs:
           echo "New York time: $(TZ=America/New_York date '+%Y-%m-%d %H:%M %Z') (day=$DOW, mins=$MINS)"
 
           # Regular US trading hours: Mon-Fri, 09:30 (570) to 16:00 (960) ET.
-          # Extended check to 16:45 (1005) ET ensures the 16:35 ET run captures final closing prices.
-          if [ "$DOW" -ge 1 ] && [ "$DOW" -le 5 ] && [ "$MINS" -ge 570 ] && [ "$MINS" -le 1005 ]; then
+          # Extended buffer to 17:00 (1020) ET ensures delayed GitHub Actions cron runs still capture final closing prices.
+          if [ "$DOW" -ge 1 ] && [ "$DOW" -le 5 ] && [ "$MINS" -ge 570 ] && [ "$MINS" -le 1020 ]; then
             echo "is_open=true" >> "$GITHUB_OUTPUT"
-            echo "US trading hours active — running half-hourly update."
+            echo "US trading hours active — running scheduled intraday/close update."
           else
             echo "is_open=false" >> "$GITHUB_OUTPUT"
-            echo "Outside US trading hours (09:30-16:45 ET) — skipping scheduled update."
+            echo "Outside US trading hours (09:30-17:00 ET) — skipping scheduled update."
           fi
 
       - name: Checkout repository
@@ -142,6 +141,9 @@ jobs:
     needs: update-and-build
     if: needs.update-and-build.outputs.should_deploy == 'true'
     runs-on: ubuntu-latest
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

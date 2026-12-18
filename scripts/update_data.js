@@ -794,9 +794,21 @@ async function fetchAndUpdatePrices() {
 
       console.log('Charts generated successfully.');
 
-      // Formatting Date: DD/MM/YYYY HH:MM
+      // Formatting Date: DD/MM/YYYY HH:MM (Israel Time)
       const now = new Date();
-      const formattedDate = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const ilParts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jerusalem',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now).reduce((acc, part) => {
+        if (part.type !== 'literal') acc[part.type] = part.value;
+        return acc;
+      }, {});
+      const formattedDate = `${ilParts.day}/${ilParts.month}/${ilParts.year} ${ilParts.hour}:${ilParts.minute} (IST)`;
       
       // Generate README content with logical categories & clean formatting
       const readmeContent = `# 📈 Stock Tracker & Portfolio Analytics | מעקב תיק השקעות
