@@ -20,6 +20,58 @@ const formatSignedILS = (val) => {
   return `${sign}₪${Math.abs(rounded).toLocaleString('en-US')}`;
 };
 
+const formatIsraelDateTime = (dateInput = new Date()) => {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jerusalem',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZoneName: 'shortOffset'
+  }).formatToParts(d).reduce((acc, part) => {
+    if (part.type !== 'literal') acc[part.type] = part.value;
+    return acc;
+  }, {});
+  const hour = parts.hour === '24' ? '00' : parts.hour;
+  const tzLabel = parts.timeZoneName === 'GMT+3' ? 'IDT' : 'IST';
+  return {
+    date: `${parts.day}/${parts.month}/${parts.year}`,
+    shortDate: `${parts.day}/${parts.month}`,
+    time: `${hour}:${parts.minute}`,
+    tzLabel,
+    full: `${parts.day}/${parts.month}/${parts.year} ${hour}:${parts.minute} (${tzLabel} - שעון ישראל)`
+  };
+};
+
+const formatIsraelDateTime = (dateInput = new Date()) => {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jerusalem',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZoneName: 'shortOffset'
+  }).formatToParts(d).reduce((acc, part) => {
+    if (part.type !== 'literal') acc[part.type] = part.value;
+    return acc;
+  }, {});
+  const hour = parts.hour === '24' ? '00' : parts.hour;
+  const tzLabel = parts.timeZoneName === 'GMT+3' ? 'IDT' : 'IST';
+  return {
+    date: `${parts.day}/${parts.month}/${parts.year}`,
+    shortDate: `${parts.day}/${parts.month}`,
+    time: `${hour}:${parts.minute}`,
+    tzLabel,
+    full: `${parts.day}/${parts.month}/${parts.year} ${hour}:${parts.minute} (${tzLabel} - שעון ישראל)`
+  };
+};
+
 async function downloadQuickChart(chartConfig, outputPath) {
   const url = 'https://quickchart.io/chart';
   const response = await fetch(url, {
@@ -131,8 +183,8 @@ function buildStockMovementChartConfig(history, portfolio, days) {
           for (const t of tickers) {
             if (item.prices?.[t]) lastKnownPrices[t] = item.prices[t];
           }
-          const time = item.timestamp.split('T')[1].slice(0, 5);
-          const label = `${displayDate} ${time}`;
+          const il = formatIsraelDateTime(item.timestamp);
+          const label = `${il.shortDate} ${il.time}`;
           points.push({
             label,
             isWeekend: false,
@@ -193,8 +245,8 @@ function buildStockMovementChartConfig(history, portfolio, days) {
   });
 
   const titleText = days <= 7 
-    ? 'תנועת מניות שבועית (שבוע אחרון) - שינוי תשואה מצטבר (%)'
-    : 'תנועת מניות דו-שבועית (14 ימים) - שינוי תשואה מצטבר (%)';
+    ? 'תנועת מניות שבועית (שבוע אחרון) - שינוי תשואה מצטבר (%) | שעון ישראל'
+    : 'תנועת מניות דו-שבועית (14 ימים) - שינוי תשואה מצטבר (%) | שעון ישראל';
 
   return {
     type: 'line',
@@ -794,21 +846,8 @@ async function fetchAndUpdatePrices() {
 
       console.log('Charts generated successfully.');
 
-      // Formatting Date: DD/MM/YYYY HH:MM (Israel Time)
-      const now = new Date();
-      const ilParts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Jerusalem',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).formatToParts(now).reduce((acc, part) => {
-        if (part.type !== 'literal') acc[part.type] = part.value;
-        return acc;
-      }, {});
-      const formattedDate = `${ilParts.day}/${ilParts.month}/${ilParts.year} ${ilParts.hour}:${ilParts.minute} (IST)`;
+      // Formatting Date: DD/MM/YYYY HH:MM (Israel Time, automatic IST/IDT)
+      const formattedDate = formatIsraelDateTime(new Date()).full;
       
       // Generate README content with logical categories & clean formatting
       const readmeContent = `# 📈 Stock Tracker & Portfolio Analytics | מעקב תיק השקעות
