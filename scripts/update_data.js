@@ -46,32 +46,6 @@ const formatIsraelDateTime = (dateInput = new Date()) => {
   };
 };
 
-const formatIsraelDateTime = (dateInput = new Date()) => {
-  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Jerusalem',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-    timeZoneName: 'shortOffset'
-  }).formatToParts(d).reduce((acc, part) => {
-    if (part.type !== 'literal') acc[part.type] = part.value;
-    return acc;
-  }, {});
-  const hour = parts.hour === '24' ? '00' : parts.hour;
-  const tzLabel = parts.timeZoneName === 'GMT+3' ? 'IDT' : 'IST';
-  return {
-    date: `${parts.day}/${parts.month}/${parts.year}`,
-    shortDate: `${parts.day}/${parts.month}`,
-    time: `${hour}:${parts.minute}`,
-    tzLabel,
-    full: `${parts.day}/${parts.month}/${parts.year} ${hour}:${parts.minute} (${tzLabel} - שעון ישראל)`
-  };
-};
-
 async function downloadQuickChart(chartConfig, outputPath) {
   const url = 'https://quickchart.io/chart';
   const response = await fetch(url, {
