@@ -2,10 +2,10 @@ name: Update Stock Data & Deploy
 
 on:
   schedule:
-    # Runs every 15 minutes (:07, :22, :37, :52) across all US trading UTC hours (13:00-22:59 UTC) Mon-Fri.
-    # Covers both EDT (UTC-4: 13:30-20:00 ET) and EST (UTC-5: 14:30-21:00 ET) plus post-close cron delay buffer.
-    # Uses off-peak minutes (:07, :22, :37, :52) to avoid GitHub Actions :00/:15/:30/:45 queue congestion.
-    - cron: '7,22,37,52 13-22 * * 1-5'
+    # Runs once per hour at :37 across all US trading UTC hours (13:00-22:59 UTC) Mon-Fri.
+    # :37 lands right after the 09:30 ET open (09:37 ET) and right after the 16:00 ET close (16:37 ET)
+    # in both EDT (UTC-4: 13:37-20:37 UTC) and EST (UTC-5: 14:37-21:37 UTC), avoiding :00/:30 queue congestion.
+    - cron: '37 13-22 * * 1-5'
 
   repository_dispatch:
     types: [update-stocks]
