@@ -1,8 +1,8 @@
 # 📈 Stock Tracker & Portfolio Analytics | מעקב תיק השקעות
 
 [![Interactive Web Dashboard](https://img.shields.io/badge/Live_Dashboard-Open_App-4f46e5?style=for-the-badge&logo=google-chrome&logoColor=white)](https://almog787.github.io/My-new-stock-trucker/)
-[![Total Portfolio Value](https://img.shields.io/badge/Portfolio_Value-₪173%2C749-0284c7?style=for-the-badge&logo=cashapp)](https://almog787.github.io/My-new-stock-trucker/)
-[![Net Profit](https://img.shields.io/badge/Net_Profit-+14.80%25-16a34a?style=for-the-badge)](https://almog787.github.io/My-new-stock-trucker/)
+[![Total Portfolio Value](https://img.shields.io/badge/Portfolio_Value-₪172%2C632-0284c7?style=for-the-badge&logo=cashapp)](https://almog787.github.io/My-new-stock-trucker/)
+[![Net Profit](https://img.shields.io/badge/Net_Profit-+14.23%25-16a34a?style=for-the-badge)](https://almog787.github.io/My-new-stock-trucker/)
 
 > **מערכת חכמה לניהול ומעקב תיק השקעות בזמן אמת.**
 > כוללת חישובי מס רווחי הון (25% ללא קיזוז הפסדים), המרות מט"ח דינמיות, יומן דיבידנדים היסטורי וניתוח ביצועים מתקדם.
@@ -12,12 +12,12 @@
 
 ## 📊 תמונת מצב (Executive Snapshot)
 
-* **שווי תיק נוכחי:** `₪173,749` (`$52,388`)
-* **רווח כולל נטו (לאחר 25% מס ללא קיזוז הפסדים):** `+₪21,280` (**+14.80%**)
-* **שינוי יומי:** `-₪288` (**-0.17%**)
-* **תוספת חודשית ממוצעת (YTD):** `-₪843/חודש` נטו
+* **שווי תיק נוכחי:** `₪172,632` (`$52,064`)
+* **רווח כולל נטו (לאחר 25% מס ללא קיזוז הפסדים):** `+₪20,451` (**+14.23%**)
+* **שינוי יומי:** `-₪1,075` (**-0.62%**)
+* **תוספת חודשית ממוצעת (YTD):** `-₪925/חודש` נטו
 * **סך דיבידנדים (12M):** `₪790` נטו
-* **מועד עדכון אחרון:** `29/12/2026 05:12 (IST - שעון ישראל)` (שער ברוקר: `₪3.317`)
+* **מועד עדכון אחרון:** `29/12/2026 17:56 (IST - שעון ישראל)` (שער ברוקר: `₪3.316`)
 
 ---
 
@@ -25,12 +25,12 @@
 
 | נכס (Asset) | כמות | שער נוכחי | שווי שוק | שינוי יומי (Daily Change) | שינוי מהכניסה לתיק (Total Return) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **GOOGL** <br><sub>Alphabet (Google)</sub> | 48 | $290.16 | ₪46,193 <br><sub>($13,928)</sub> | 🔴 -0.94% <br><sub>-₪438</sub> | 🟢 +54.35% <br><sub>+₪16,265</sub> |
-| **ASML** <br><sub>ASML Holding</sub> | 4 | $1402.11 | ₪18,601 <br><sub>($5,608)</sub> | 🟢 +4.28% <br><sub>+₪764</sub> | 🟢 +50.04% <br><sub>+₪6,203</sub> |
-| **XOM** <br><sub>Exxon Mobil</sub> | 2 | $161.40 | ₪1,071 <br><sub>($323)</sub> | 🟢 +0.77% <br><sub>+₪8</sub> | 🟢 +28.01% <br><sub>+₪234</sub> |
-| **NVDA** <br><sub>NVIDIA Corp</sub> | 60 | $141.85 | ₪28,228 <br><sub>($8,511)</sub> | 🟢 +0.01% <br><sub>+₪4</sub> | 🔴 -4.90% <br><sub>-₪1,454</sub> |
-| **TSLA** <br><sub>Tesla Inc</sub> | 20 | $385.83 | ₪25,593 <br><sub>($7,717)</sub> | 🔴 -1.95% <br><sub>-₪510</sub> | 🔴 -11.60% <br><sub>-₪3,358</sub> |
-| **VOO** <br><sub>Vanguard S&P 500</sub> | 24 | $679.22 | ₪54,065 <br><sub>($16,301)</sub> | 🔴 -0.21% <br><sub>-₪116</sub> | 🟢 +28.79% <br><sub>+₪12,086</sub> |
+| **GOOGL** <br><sub>Alphabet (Google)</sub> | 48 | $286.19 | ₪45,549 <br><sub>($13,737)</sub> | 🔴 -1.37% <br><sub>-₪633</sub> | 🟢 +52.23% <br><sub>+₪15,629</sub> |
+| **ASML** <br><sub>ASML Holding</sub> | 4 | $1385.90 | ₪18,381 <br><sub>($5,544)</sub> | 🔴 -1.16% <br><sub>-₪215</sub> | 🟢 +48.30% <br><sub>+₪5,987</sub> |
+| **XOM** <br><sub>Exxon Mobil</sub> | 2 | $162.70 | ₪1,079 <br><sub>($325)</sub> | 🟢 +0.81% <br><sub>+₪9</sub> | 🟢 +29.05% <br><sub>+₪243</sub> |
+| **NVDA** <br><sub>NVIDIA Corp</sub> | 60 | $141.26 | ₪28,103 <br><sub>($8,476)</sub> | 🔴 -0.42% <br><sub>-₪117</sub> | 🔴 -5.29% <br><sub>-₪1,571</sub> |
+| **TSLA** <br><sub>Tesla Inc</sub> | 20 | $386.54 | ₪25,634 <br><sub>($7,731)</sub> | 🟢 +0.18% <br><sub>+₪47</sub> | 🔴 -11.44% <br><sub>-₪3,310</sub> |
+| **VOO** <br><sub>Vanguard S&P 500</sub> | 24 | $677.13 | ₪53,886 <br><sub>($16,251)</sub> | 🔴 -0.31% <br><sub>-₪166</sub> | 🟢 +28.40% <br><sub>+₪11,917</sub> |
 
 ---
 
