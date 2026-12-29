@@ -468,22 +468,51 @@ async function fetchAndUpdatePrices() {
 
     if (Object.keys(prices).length > 0) {
       const history = fs.existsSync(historyPath) ? JSON.parse(fs.readFileSync(historyPath, 'utf8')) : [];
-      
-      console.log('Fetching intraday timeline (5m intervals) to backfill history...');
-      const period1 = new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-      const chartData = {};
       const round5m = (dateStr) => {
           const d = new Date(dateStr);
+          if (isNaN(d.getTime())) return null;
           const ms = Math.round(d.getTime() / (5 * 60 * 1000)) * (5 * 60 * 1000);
           return new Date(ms).toISOString();
       };
 
+      const historyMap = {};
+      for (const entry of history) {
+          const ts = round5m(entry.timestamp);
+          if (ts) {
+              historyMap[ts] = {
+                  timestamp: ts,
+                  prices: { ...(entry.prices || {}) },
+                  exchangeRate: entry.exchangeRate || null
+              };
+          }
+      }
+
+      const existingDays = new Set(Object.keys(historyMap).map(ts => ts.slice(0, 10)));
+      const todayIso = new Date().toISOString().split('T')[0];
+
+      // Expand 5m lookback from 14d to 55d if any recent weekday is missing
+      let lookback5mDays = 14;
+      for (let d = 1; d <= 55; d++) {
+          const dt = new Date(Date.now() - d * 24 * 60 * 60 * 1000);
+          const dow = dt.getUTCDay();
+          const dayIso = dt.toISOString().split('T')[0];
+          if (dow >= 1 && dow <= 5 && !existingDays.has(dayIso)) {
+              lookback5mDays = 55;
+              break;
+          }
+      }
+
+      console.log(`Fetching intraday timeline (5m intervals, last ${lookback5mDays} days) to backfill missing data...`);
+      const period1 = new Date(Date.now() - lookback5mDays * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      const chartData = {};
+
       for (const ticker of tickers) {
           try {
               const res = await yahooFinance.chart(ticker, { period1, interval: '5m' });
-              for (const q of res.quotes) {
-                  if (!q.close) continue;
+              for (const q of res.quotes || []) {
+                  if (!q.close || !q.date) continue;
                   const ts = round5m(q.date);
+                  if (!ts) continue;
                   if (!chartData[ts]) chartData[ts] = { prices: {} };
                   chartData[ts].prices[ticker] = q.close;
               }
@@ -494,20 +523,15 @@ async function fetchAndUpdatePrices() {
 
       try {
           const resIls = await yahooFinance.chart('ILS=X', { period1, interval: '5m' });
-          for (const q of resIls.quotes) {
-              if (!q.close) continue;
+          for (const q of resIls.quotes || []) {
+              if (!q.close || !q.date) continue;
               const ts = round5m(q.date);
+              if (!ts) continue;
               if (!chartData[ts]) chartData[ts] = { prices: {} };
-              chartData[ts].exchangeRate = q.close + 0.008; 
+              chartData[ts].exchangeRate = q.close + 0.008;
           }
       } catch(e) {
           console.warn('Could not fetch 5m chart for ILS=X:', e.message);
-      }
-
-      const historyMap = {};
-      for (const entry of history) {
-          const ts = round5m(entry.timestamp);
-          if (ts) historyMap[ts] = entry;
       }
 
       const sortedTs = Object.keys(chartData).sort();
@@ -515,17 +539,93 @@ async function fetchAndUpdatePrices() {
       for (const ts of sortedTs) {
           const data = chartData[ts];
           if (Object.keys(data.prices).length === 0) continue; // Only keep points where market is open
-          
+
           if (!historyMap[ts]) {
               historyMap[ts] = { timestamp: ts, prices: { ...data.prices }, exchangeRate: data.exchangeRate || null };
               addedPoints++;
           } else {
-              // Update existing point with any potentially more accurate data
+              // Update existing point with any potentially missing or fresher data
               historyMap[ts].prices = { ...historyMap[ts].prices, ...data.prices };
               if (data.exchangeRate) historyMap[ts].exchangeRate = data.exchangeRate;
           }
       }
-      
+
+      // Check for any older missing trading days across the entire timeline and fill via 1d bars
+      const sortedExistingKeys = Object.keys(historyMap).sort();
+      if (sortedExistingKeys.length > 0) {
+          const updatedDays = new Set(sortedExistingKeys.map(ts => ts.slice(0, 10)));
+          const earliestDay = sortedExistingKeys[0].slice(0, 10);
+          const anchorTicker = portfolio['VOO'] ? 'VOO' : tickers[0];
+          try {
+              const anchor1d = await yahooFinance.chart(anchorTicker, { period1: earliestDay, interval: '1d' });
+              const missingTradingDays = new Set();
+              const anchorCloseByDay = {};
+              for (const q of anchor1d.quotes || []) {
+                  if (!q.close || !q.date) continue;
+                  const dayIso = new Date(q.date).toISOString().slice(0, 10);
+                  anchorCloseByDay[dayIso] = q.close;
+                  if (dayIso !== todayIso && !updatedDays.has(dayIso)) {
+                      missingTradingDays.add(dayIso);
+                  }
+              }
+
+              if (missingTradingDays.size > 0) {
+                  const sortedMissing = Array.from(missingTradingDays).sort();
+                  const minMissingDay = sortedMissing[0];
+                  console.log(`Detected ${sortedMissing.length} missing historical trading days (${minMissingDay} .. ${sortedMissing[sortedMissing.length - 1]}). Backfilling daily closes...`);
+
+                  const dailyByDay = {};
+                  for (const dayIso of sortedMissing) {
+                      dailyByDay[dayIso] = { prices: {} };
+                      if (anchorCloseByDay[dayIso]) {
+                          dailyByDay[dayIso].prices[anchorTicker] = anchorCloseByDay[dayIso];
+                      }
+                  }
+
+                  for (const ticker of tickers) {
+                      if (ticker === anchorTicker) continue;
+                      try {
+                          const res1d = await yahooFinance.chart(ticker, { period1: minMissingDay, interval: '1d' });
+                          for (const q of res1d.quotes || []) {
+                              if (!q.close || !q.date) continue;
+                              const dayIso = new Date(q.date).toISOString().slice(0, 10);
+                              if (dailyByDay[dayIso]) {
+                                  dailyByDay[dayIso].prices[ticker] = q.close;
+                              }
+                          }
+                      } catch (e) {
+                          console.warn(`Could not fetch 1d chart for ${ticker}:`, e.message);
+                      }
+                  }
+
+                  try {
+                      const ils1d = await yahooFinance.chart('ILS=X', { period1: minMissingDay, interval: '1d' });
+                      for (const q of ils1d.quotes || []) {
+                          if (!q.close || !q.date) continue;
+                          const dayIso = new Date(q.date).toISOString().slice(0, 10);
+                          if (dailyByDay[dayIso]) {
+                              dailyByDay[dayIso].exchangeRate = q.close + 0.008;
+                          }
+                      }
+                  } catch (e) {
+                      console.warn('Could not fetch 1d chart for ILS=X:', e.message);
+                  }
+
+                  for (const dayIso of sortedMissing) {
+                      const d = dailyByDay[dayIso];
+                      if (Object.keys(d.prices).length === 0) continue;
+                      const ts = `${dayIso}T21:00:00.000Z`;
+                      if (!historyMap[ts]) {
+                          historyMap[ts] = { timestamp: ts, prices: d.prices, exchangeRate: d.exchangeRate || null };
+                          addedPoints++;
+                      }
+                  }
+              }
+          } catch (gapErr) {
+              console.warn('Warning: Could not check 1d historical gaps:', gapErr.message);
+          }
+      }
+
       const currentTs = round5m(new Date().toISOString());
       if (currentTs) {
           if (!historyMap[currentTs]) {
